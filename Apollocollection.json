@@ -1,0 +1,1387 @@
+{
+	"info": {
+		"_postman_id": "3096ec43-234e-484b-92da-d84f00b5b73a",
+		"name": "Apollo-TalentAcquistion Admin",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29878612"
+	},
+	"item": [
+		{
+			"name": "Postive-Endpoints",
+			"item": [
+				{
+					"name": "Admin-Token-Generator",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"var jsonData= pm.response.json();\r",
+									"pm.environment.set(\"Admin_token\", jsonData.data.token);\r",
+									"console.log(pm.environment.get(\"Admin_token\"));\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Active\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,en-IN;q=0.8"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Origin",
+								"value": "https://apollota.v37.dev.zeroco.de"
+							},
+							{
+								"key": "Referer",
+								"value": "https://apollota.v37.dev.zeroco.de/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-site"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0"
+							},
+							{
+								"key": "User-Type",
+								"value": "Application Manager"
+							},
+							{
+								"key": "app",
+								"value": "ta"
+							},
+							{
+								"key": "lang",
+								"value": "en"
+							},
+							{
+								"key": "module",
+								"value": "my-applications"
+							},
+							{
+								"key": "page",
+								"value": "my-applications"
+							},
+							{
+								"key": "platform",
+								"value": "web"
+							},
+							{
+								"key": "sec-ch-ua",
+								"value": "\"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+							},
+							{
+								"key": "sec-ch-ua-mobile",
+								"value": "?0"
+							},
+							{
+								"key": "sec-ch-ua-platform",
+								"value": "\"Windows\""
+							},
+							{
+								"key": "zc-token",
+								"value": "6b357741-4e1d-4e06-bb30-08039d323b07"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"appUserName\": \"admin\",\r\n    \"appPassword\": \"Ta@1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/login",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TeamMapping-recruiterlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"jack\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/user_team/list/user-team-list-for-recruiters?page=1&rows=10&zcGrid=true\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"user_team",
+								"list",
+								"user-team-list-for-recruiters"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Jobs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Pharmacy Trainee\");\r",
+									"});\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"uid\": \"E837547753C62FD287A5EFC47C7482C7\",\r\n    \"description\": \"<ul>\\n<li>Assist the Pharmacist in dispensing drugs according to a prescription issued by the doctor. In case the prescribed medicines are not available, arrange the same from the in-house pharmacies for the honor of 100% prescription. Substitution of medicines is to be consulted with the doctor</li>\\n<li>Cross check the issuing medicines with the bill concerning patient name, items name, quantity, expiry and acknowledge the bill</li>\\n<li>Checking out the availability of stock in the pharmacy and based on the availability of stock-raising the indent for the stock</li>\\n</ul>\\n<p>&nbsp;</p>\\n<p><strong>Customer Service</strong></p>\\n<ul>\\n<li>To counsel the patients /customers on health, the reaction of medicines</li>\\n<li>To maintain good relations with customers/doctorsTo maintain the free home delivery register and follow-up the medicines deliveries to the customers in time</li>\\n<li>Handle all the inbound calls primarily focusing on drug information, patient counseling/education, and free home delivery orders. Also, handle patient queries and issues concerning drug therapy and drug information</li>\\n<li>Handle cash in billing counter as and when required</li>\\n</ul>\",\r\n    \"title\": \"Pharmacy Trainee\",\r\n    \"code\": \"PT\",\r\n    \"min_days_reapply\": 504,\r\n    \"experience_description\": \"\\\"Freshers / Without relevant Pharmacy retail experience\\\" – e.g., Recent SSC graduate with no pharmacy work history starts as Trainee, unlike Assistant.\",\r\n    \"others\": \"\\\"SSC/Inter/Any Degree\\\" – e.g., A candidate with an SSC (10th grade) and no experience starts as Trainee.\",\r\n    \"roles_and_responsibilitie\": \"<p><strong>Cold Chain Management</strong></p>\\n<ul>\\n<li>Storing the drugs under proper conditions of refrigeration and security</li>\\n<li>To prepare bills in computer and collect the cash</li>\\n<li>Check quantity, MRP, batch number, and date of expiry of the received items from stores before entering into computer Inventory Management &amp; Sales</li>\\n<li>To enter stocks in computer and take the printout of receipt from stores (RS) for cross-checking with items issues list from stores based on the stock availability If necessary importing/exporting the stock from nearby pharmacies through BT (Branch Transfers)</li>\\n<li>If a stock is not available at near pharmacies, directly communicating with DC &ndash; in charge and visiting the DC and collecting the necessary stock with the period based on the emergency</li>\\n<li>To maintain the record for no stock items and follow-up the same</li>\\n<li>Ensure that 100% physical stock is tallied according to category (Tablets, Syrups, Injections, Fluids, Ointments, Liquids, Capsules, Powders, Drops, Surgicals, and Miscellaneous) twice a week. Daily rack wise verification of fast-moving items</li>\\n<li>Ensure shift hand-over and take-over is given before leaving the work area</li>\\n<li>Focus on sales and strive to attain the target of the pharmacy</li>\\n<li>Perform any other job assigned by the in-charge as per exigencies of work</li>\\n</ul>\\n<p><strong>Compensation &amp; Benefits</strong></p>\\n<ul>\\n<li>This job is on company rolls offering competitive pay, benefits and attractive incentives.</li>\\n</ul>\",\r\n    \"view_count\": \"4\",\r\n    \"status\": {\r\n        \"uid\": \"Active\",\r\n        \"name\": \"Active\"\r\n    },\r\n    \"job_exam_setting\": {\r\n        \"uid\": \"E837547753C62FD287A5EFC47C7482C7\"\r\n    },\r\n    \"job_role\": {\r\n        \"uid\": \"E837547753C62FD287A5EFC47C7482C7\",\r\n        \"name\": \"Pharmacy Trainee\"\r\n    },\r\n    \"created_time\": \"2025-10-17 17:21:48\",\r\n    \"candidate_exam\": 343,\r\n    \"job_experience\": [\r\n        {\r\n            \"uid\": \"8BF65E4AF2168D78FC927D9EB8C6F6FB\",\r\n            \"name\": \"Without relevant Pharmacy retail experience\"\r\n        },\r\n        {\r\n            \"uid\": \"64D9D9BE4A621E9C13A2C73404646655\",\r\n            \"name\": \"Freshers\"\r\n        }\r\n    ],\r\n    \"job_qualification\": [\r\n        {\r\n            \"uid\": \"E837547753C62FD287A5EFC47C7482C7\",\r\n            \"name\": \"Degree\"\r\n        },\r\n        {\r\n            \"uid\": \"64D9D9BE4A621E9C13A2C73404646655\",\r\n            \"name\": \"Inter (10+2)\"\r\n        },\r\n        {\r\n            \"uid\": \"11FFD5814054DD13E06634029136E461\",\r\n            \"name\": \"SSC (10th Pass)\"\r\n        }\r\n    ],\r\n    \"required_skills\": [\r\n        {\r\n            \"uid\": \"updated_knowledge_of_commerials_drugs\",\r\n            \"name\": \"Updated Knowledge of Commercials Drugs\"\r\n        },\r\n        {\r\n            \"uid\": \"prescription_handling\",\r\n            \"name\": \"Prescription Handling\"\r\n        },\r\n        {\r\n            \"uid\": \"inter-personal & communication_skills\",\r\n            \"name\": \"Inter-Personal & Communication Skills\"\r\n        }\r\n    ],\r\n    \"job_role_text\": \"Pharmacy Trainee\",\r\n    \"experience\": true,\r\n    \"zcWorkflowProcess\": \"job-save\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "vacancy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Vacancy  Updated Successfully\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"uid\": \"4FF30C034583451439515087BEA0F42C\",\r\n    \"no_of_vacancies\": 23,\r\n    \"created_id\": {\r\n        \"uid\": \"11FFD5814054DD13E06634029136E461\"\r\n    },\r\n    \"job_role\": {\r\n        \"uid\": \"E837547753C62FD287A5EFC47C7482C7\",\r\n        \"name\": \"Pharmacy Trainee\"\r\n    },\r\n    \"site\": {\r\n        \"uid\": \"729ABE2C59DE9FD14BEF19C4E9BE06DC\",\r\n        \"name\": \"apollo pharmacy\",\r\n        \"site_id\": \"10000\"\r\n    },\r\n    \"month\": \"2027-02-01\",\r\n    \"monthYear\": \"02-2027\",\r\n    \"monthYearComparable\": 202702,\r\n    \"zcRowIndex\": 0,\r\n    \"zcErrors\": [],\r\n    \"vacancy_select\": {\r\n        \"uid\": \"4FF30C034583451439515087BEA0F42C\",\r\n        \"no_of_vacancies\": 23,\r\n        \"job_role\": {\r\n            \"uid\": \"E837547753C62FD287A5EFC47C7482C7\",\r\n            \"name\": \"Pharmacy Trainee\"\r\n        },\r\n        \"site\": {\r\n            \"uid\": \"729ABE2C59DE9FD14BEF19C4E9BE06DC\",\r\n            \"name\": \"apollo pharmacy\",\r\n            \"site_id\": \"10000\"\r\n        },\r\n        \"month\": \"2027-02-01\",\r\n        \"req\": {\r\n            \"uid\": \"4FF30C034583451439515087BEA0F42C\",\r\n            \"sort\": [],\r\n            \"dynaFilters\": []\r\n        }\r\n    },\r\n    \"zcWorkflowProcess\": \"vacancy-save\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "applications",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/candidate/list/candidate-list?page=1&rows=10&zcGrid=true\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"candidate",
+								"list",
+								"candidate-list"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "send-assessmentlink",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Notification Sent Successfully\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"uid\": \"F9BCD0FB214A15F1AA8528510AC48FD9\",\r\n    \"phone\": \"8796074205\",\r\n    \"zcWorkflowProcess\": \"resend-reassessment-link-process\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n?",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Recruiter-User-Edit",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Updated\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"uid\": \"6C0523AB3B757F8E4966EA6087A8AFE2\",\r\n    \"email\": \"shakunthala@gmail.com\",\r\n    \"first_name\": \"Shakunthala\",\r\n    \"phone\": \"9897987980\",\r\n    \"last_name\": \"sri\",\r\n    \"login_unique\": \"Shakunthala\",\r\n    \"salutation\": {\r\n        \"uid\": \"Ms\",\r\n        \"name\": \"Ms\"\r\n    },\r\n    \"status\": {\r\n        \"uid\": \"Active\",\r\n        \"name\": \"Active\"\r\n    },\r\n    \"created_id\": {},\r\n    \"role\": {\r\n        \"name\": \"recruiter\",\r\n        \"uid\": \"F9EF06F6C162233EDF2DF8354E5EB8A3\",\r\n        \"code\": \"recruiter\"\r\n    },\r\n    \"zcRowIndex\": 1,\r\n    \"zcErrors\": [],\r\n    \"user_select_rec\": {\r\n        \"uid\": \"6C0523AB3B757F8E4966EA6087A8AFE2\",\r\n        \"email\": \"shakunthala@gmail.com\",\r\n        \"phone\": \"9897987980\",\r\n        \"first_name\": \"Shakunthala\",\r\n        \"last_name\": \"ss\",\r\n        \"login_unique\": \"Shakunthala\",\r\n        \"salutation\": {\r\n            \"uid\": \"Ms\",\r\n            \"name\": \"Ms\"\r\n        },\r\n        \"status\": {\r\n            \"uid\": \"Active\",\r\n            \"name\": \"Active\"\r\n        },\r\n        \"reports_to\": {\r\n            \"uid\": null,\r\n            \"first_name\": null,\r\n            \"last_name\": null\r\n        },\r\n        \"role\": {\r\n            \"uid\": \"F9EF06F6C162233EDF2DF8354E5EB8A3\",\r\n            \"name\": \"Recruiter\"\r\n        },\r\n        \"password\": \"Ta@2025\",\r\n        \"req\": {\r\n            \"uid\": \"6C0523AB3B757F8E4966EA6087A8AFE2\",\r\n            \"sort\": [],\r\n            \"dynaFilters\": []\r\n        }\r\n    },\r\n    \"zcWorkflowProcess\": \"user-update\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createcampaign",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Campaign Saved Successfully\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"source_type\": {\r\n        \"uid\": \"43A0A201F67768073A5AA73D6175E8F4\"    },\r\n    \"default\": false,\r\n    \"name\": \"{{Name}}\",\r\n    \"code\": \"{{code}}\",\r\n    \"medium\": {\r\n        \"name\": \"Offline\",\r\n        \"label\": \"Offline\",\r\n        \"value\": \"{{Medium}}\",\r\n        \"uid\": \"offline\",\r\n        \"icon\": null,\r\n        \"other\": null,\r\n        \"isDefault\": null\r\n    },\r\n    \"notes\": \"{{notes}}\",\r\n    \"address\": \"{{address}}\",\r\n    \"venue\": {\r\n        \"lat\": 24.864704,\r\n        \"log\": 67.055601,\r\n        \"address\": \"{{address}}\"\r\n    },\r\n    \"to_date\": \"2026-01-31\",\r\n    \"from_date\": \"2026-01-31\",\r\n    \"time_bound_campaign\": {\r\n        \"uid\": \"{{TimeBounds}}\",\r\n        \"name\": \"{{TimeBounds}}\"\r\n    },\r\n    \"share_venue_info\": {\r\n        \"uid\": \"{{sharevenu}}\",\r\n        \"name\": \"{{sharevenu}}\"\r\n    },\r\n    \"zcWorkflowProcess\": \"campaign-save-update\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Negative",
+			"item": [
+				{
+					"name": "application-data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.response.to.have.status(403);\r",
+									"});\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/candidate/select/candidate-higher-qual-select?uid=EA55AF80E9AFFEC8B4D653A9B7338D4B\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"candidate",
+								"select",
+								"candidate-higher-qual-select"
+							],
+							"query": [
+								{
+									"key": "uid",
+									"value": "EA55AF80E9AFFEC8B4D653A9B7338D4B\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin-Created-Campaign update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"source_type\": {\r\n        \"uid\": \"09F0204C1748EEDD26DD0D13A1E05696\"\r\n    },\r\n    \"default\": false,\r\n    \"name\": \"MediKit\",\r\n    \"code\": \"Mart\",\r\n    \"medium\": {\r\n        \"uid\": \"online\",\r\n        \"name\": \"Online\"\r\n    },\r\n    \"notes\": \"Creating  Campaign with Multiple Roles\",\r\n    \"address\": \"9-96, Raaulapalli, Deendayal Nagar, Balapur, Baddipadaga, Telangana 502375, India\",\r\n    \"venue\": {\r\n        \"lat\": 17.4343648,\r\n        \"log\": 78.3955874,\r\n        \"address\": \"9-96, Raaulapalli, Deendayal Nagar, Balapur, Baddipadaga, Telangana 502375, India\"\r\n    },\r\n    \"to_date\": \"2025-12-31\",\r\n    \"from_date\": \"2025-12-30\",\r\n    \"time_bound_campaign\": {\r\n        \"uid\": \"No\",\r\n        \"name\": \"No\"\r\n    },\r\n    \"uid\": \"8B8065091FB6E37582BD2A8F591226D9\",\r\n    \"status\": {\r\n        \"uid\": \"Active\",\r\n        \"name\": \"Active\"\r\n    },\r\n    \"zcWorkflowProcess\": \"campaign-save-update\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "campaigns-list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Apollolabs\");\r",
+									"});\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/campaign/list/campaign-list?page=1&rows=10&zcGrid=true\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"campaign",
+								"list",
+								"campaign-list"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "campaign-detail",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									" pm.test(\"Body matches string\", function () {\r",
+									"        pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+									"    });\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{regionhr_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/page/ta/campaign/campaign-details\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"page",
+								"ta",
+								"campaign",
+								"campaign-details\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "recruiter login -schedule-recruiterunavaiable days",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"festival\");\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{Admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/recruiter_leave/list/recruiter-leave-list-for-recruiter?page=1&rows=10&zcGrid=true",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"recruiter_leave",
+								"list",
+								"recruiter-leave-list-for-recruiter"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "jobs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Api not found\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/job/select/job-list-for-count?\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"job",
+								"select",
+								"job-list-for-count"
+							],
+							"query": [
+								{
+									"key": "\n",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin-schedule-recruiterunavailabledays",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/recruiter_leave/list/recruiter-leave-list?page=1&rows=10&leave=1&leave_date=2026-01-06&curMonth=true&zcGrid=true",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"recruiter_leave",
+								"list",
+								"recruiter-leave-list"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "leave",
+									"value": "1"
+								},
+								{
+									"key": "leave_date",
+									"value": "2026-01-06"
+								},
+								{
+									"key": "curMonth",
+									"value": "true"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TeamMapping-regionhrlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"anthony\");\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/user_team/list/user-team-list?page=1&rows=10&zcGrid=true\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"user_team",
+								"list",
+								"user-team-list"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "rows",
+									"value": "10"
+								},
+								{
+									"key": "zcGrid",
+									"value": "true\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "candidate-details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/candidate/select/cand-select-for-view?uid=3245F8443FAE965E3657594542707396\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"api",
+								"candidate",
+								"select",
+								"cand-select-for-view"
+							],
+							"query": [
+								{
+									"key": "uid",
+									"value": "3245F8443FAE965E3657594542707396\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-admin user with recruiter",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Invalid User\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"uid\": \"0FB1496CB6283B6C7B6BA7E6E4FEC429\",\r\n    \"email\": \"Justin@gmail.com\",\r\n    \"phone\": \"7854585758\",\r\n    \"first_name\": \"Justin\",\r\n    \"last_name\": \"J\",\r\n    \"login_unique\": \"Justin\",\r\n    \"salutation\": {\r\n        \"uid\": \"Mr\",\r\n        \"name\": \"Mr\"\r\n    },\r\n    \"status\": {\r\n        \"uid\": \"Active\",\r\n        \"name\": \"Active\"\r\n    },\r\n    \"created_id\": {},\r\n    \"reports_to\": {\r\n        \"uid\": null,\r\n        \"first_name\": null,\r\n        \"last_name\": null\r\n    },\r\n    \"role\": {\r\n        \"name\": \"Region HR Admin\",\r\n        \"uid\": \"52E2C8F5C204B5BD03DF3A73EB096484\",\r\n        \"code\": \"region_hr_admin\"\r\n    },\r\n    \"zcRowIndex\": 0,\r\n    \"zcErrors\": [],\r\n    \"user_select_rhr\": {\r\n        \"uid\": \"0FB1496CB6283B6C7B6BA7E6E4FEC429\",\r\n        \"email\": \"Justin@gmail.com\",\r\n        \"first_name\": \"Justin\",\r\n        \"phone\": \"7854585758\",\r\n        \"last_name\": \"J\",\r\n        \"login_unique\": \"Justin\",\r\n        \"salutation\": {\r\n            \"uid\": \"Mr\",\r\n            \"name\": \"Mr\"\r\n        },\r\n        \"status\": {\r\n            \"uid\": \"Active\",\r\n            \"name\": \"Active\"\r\n        },\r\n        \"reports_to\": {\r\n            \"uid\": null,\r\n            \"first_name\": null,\r\n            \"last_name\": null\r\n        },\r\n        \"role\": {\r\n            \"uid\": \"52E2C8F5C204B5BD03DF3A73EB096484\",\r\n            \"name\": \"Region HR Admin\"\r\n        },\r\n        \"req\": {\r\n            \"uid\": \"0FB1496CB6283B6C7B6BA7E6E4FEC429\",\r\n            \"sort\": [],\r\n            \"dynaFilters\": []\r\n        }\r\n    },\r\n    \"zcWorkflowProcess\": \"user-update\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"workflowprocess",
+								"init"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "application-details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "token={{recruiter_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/page/ta/candidate/candidate-view\n",
+							"protocol": "https",
+							"host": [
+								"apis",
+								"v37",
+								"dev",
+								"zeroco",
+								"de"
+							],
+							"path": [
+								"zc-v3.1-user-svc",
+								"2.0",
+								"apollota",
+								"page",
+								"ta",
+								"candidate",
+								"candidate-view\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "campaign update through recruiter",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Body matches string\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "token={{recruiter_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"source_type\": {\r\n        \"uid\": \"B9D419A6ECD076366DD4F872DD5CCDF9\"\r\n    },\r\n    \"default\": false,\r\n    \"name\": \"Apollo Jobs\",\r\n    \"code\": \"Apollo\",\r\n    \"medium\": {\r\n        \"uid\": \"online\",\r\n        \"name\": \"Online\"\r\n    },\r\n    \"notes\": \"ok\",\r\n    \"address\": null,\r\n    \"venue\": {},\r\n    \"to_date\": \"2025-12-26\",\r\n    \"from_date\": \"2025-12-01\",\r\n    \"time_bound_campaign\": {\r\n        \"uid\": \"Yes\",\r\n        \"name\": \"Yes\"\r\n    },\r\n    \"uid\": \"8BD1D62A29FE128265414AC17E0D4685\",\r\n    \"status\": {\r\n        \"uid\": \"Active\",\r\n        \"name\": \"Active\"\r\n    },\r\n    \"share_venue_info\": {\r\n        \"name\": \"No\",\r\n        \"label\": \"No\",\r\n        \"value\": \"No\",\r\n        \"uid\": \"No\",\r\n        \"icon\": null,\r\n        \"other\": null,\r\n        \"isDefault\": null\r\n    },\r\n    \"zcWorkflowProcess\": \"campaign-save-update\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/workflowprocess/init\n",
+					"protocol": "https",
+					"host": [
+						"apis",
+						"v37",
+						"dev",
+						"zeroco",
+						"de"
+					],
+					"path": [
+						"zc-v3.1-user-svc",
+						"2.0",
+						"apollota",
+						"workflowprocess",
+						"init\n"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "application-assessment results",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Body matches string\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Access Denied\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "token={{recruiter_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://apis.v37.dev.zeroco.de/zc-v3.1-user-svc/2.0/apollota/api/candidate/select/candidate-assessment-select?uid=EA55AF80E9AFFEC8B4D653A9B7338D4B\n",
+					"protocol": "https",
+					"host": [
+						"apis",
+						"v37",
+						"dev",
+						"zeroco",
+						"de"
+					],
+					"path": [
+						"zc-v3.1-user-svc",
+						"2.0",
+						"apollota",
+						"api",
+						"candidate",
+						"select",
+						"candidate-assessment-select"
+					],
+					"query": [
+						{
+							"key": "uid",
+							"value": "EA55AF80E9AFFEC8B4D653A9B7338D4B\n"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,64 @@
+{
+	"id": "13937974-0acd-4ac2-bca3-f69a6fb972f5",
+	"name": "envinornment",
+	"values": [
+		{
+			"key": "fname",
+			"value": "Stanlee",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "lname",
+			"value": "s",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "b_token",
+			"value": "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjIzNDUzMTcsImV4cCI6MTc2Mjk1MDExNywiZCI6IkNvU05vS2FLYTFRPSIsIm5hbWUiOiJJbmZvIiwibG9naW5VbmlxdWUiOiJhZG1pbiIsInVzZXJDb2RlIjoiVVNSLTEiLCJ1aWQiOiIxMUZGRDU4MTQwNTRERDEzRTA2NjM0MDI5MTM2RTQ2MSIsInVzZXJVaWQiOiIxMUZGRDU4MTQwNTRERDEzRTA2NjM0MDI5MTM2RTQ2MSIsInJvbGVOYW1lIjoiQWRtaW5pc3RyYXRvciIsInJvbGVDb2RlIjoiQWRtaW4iLCJ0eXBlIjoiVSJ9.XAKUQR5v9iIcUXn4_FS2AGnTwxUyZ1t_X1abP0JYEyg",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "t_token",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "r-token",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "regionhr_token",
+			"value": "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjczMzA3NzUsImV4cCI6MTc2NzkzNTU3NSwiZCI6InVjRFJoUHJpU0l3MVdCdmJmdUpkMmc9PSIsIm5hbWUiOiJNYXJsZXkiLCJsb2dpblVuaXF1ZSI6Im1hcmxleSIsInVzZXJDb2RlIjoiVVNSLTEzOSIsInVpZCI6IjhEOEZGQkIwRDc2QzkzRTZFNDlENERDNzBEMTlFRDg4IiwidXNlclVpZCI6IjhEOEZGQkIwRDc2QzkzRTZFNDlENERDNzBEMTlFRDg4Iiwicm9sZU5hbWUiOiJSZWdpb24gSFIgQWRtaW4iLCJyb2xlQ29kZSI6InJlZ2lvbl9ocl9hZG1pbiIsInR5cGUiOiJVIn0.3fjA25SVfEkQcWXCwCIQAeBTMjwGjkYSBwyGjrvuVwY",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "r_token",
+			"value": "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjI0MjI5ODgsImV4cCI6MTc2MzAyNzc4OCwiZCI6Ijc1WXpVNzlQTzhOelFiQ2xjVkFYTFE9PSIsIm5hbWUiOiJBcnlhIiwibG9naW5VbmlxdWUiOiJhcnlhIiwidXNlckNvZGUiOiJVU1ItOTEiLCJ1aWQiOiJCQzA0MkNBMkZBQUU3QUE5MzEwMjFDRkU3OTlBQkMyOCIsInVzZXJVaWQiOiJCQzA0MkNBMkZBQUU3QUE5MzEwMjFDRkU3OTlBQkMyOCIsInJvbGVOYW1lIjoiUmVjcnVpdGVyIiwicm9sZUNvZGUiOiJyZWNydWl0ZXIiLCJ0eXBlIjoiVSJ9.JRVxW-ft9xWTJrasH8E-09JAGqv_H3QsTInz6nyrCUw",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "Admin_token",
+			"value": "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3Njc2MTQwMTcsImV4cCI6MTc2ODIxODgxNywiZCI6IkNvU05vS2FLYTFRPSIsIm5hbWUiOiJJbmZvIiwibG9naW5VbmlxdWUiOiJhZG1pbiIsInVzZXJDb2RlIjoiVVNSLTEiLCJ1aWQiOiIxMUZGRDU4MTQwNTRERDEzRTA2NjM0MDI5MTM2RTQ2MSIsInVzZXJVaWQiOiIxMUZGRDU4MTQwNTRERDEzRTA2NjM0MDI5MTM2RTQ2MSIsInJvbGVOYW1lIjoiQWRtaW5pc3RyYXRvciIsInJvbGVDb2RlIjoiQWRtaW4iLCJ0eXBlIjoiVSJ9.FyGxhvvAALRCt-bN_ZmkuiVSa-nvw30DqpPpch8xNgM",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "recruiter_token",
+			"value": "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjczMjk5NzIsImV4cCI6MTc2NzkzNDc3MiwiZCI6Ijc1WXpVNzlQTzhOelFiQ2xjVkFYTFE9PSIsIm5hbWUiOiJBcnlhIiwibG9naW5VbmlxdWUiOiJhcnlhIiwidXNlckNvZGUiOiJVU1ItOTEiLCJ1aWQiOiJCQzA0MkNBMkZBQUU3QUE5MzEwMjFDRkU3OTlBQkMyOCIsInVzZXJVaWQiOiJCQzA0MkNBMkZBQUU3QUE5MzEwMjFDRkU3OTlBQkMyOCIsInJvbGVOYW1lIjoiUmVjcnVpdGVyIiwicm9sZUNvZGUiOiJyZWNydWl0ZXIiLCJ0eXBlIjoiVSJ9.tdANjM5_mLag_jpbWncm54MzTeDxO6cJkDuGGVAcVnE",
+			"type": "any",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-01-05T11:57:55.589Z",
+	"_postman_exported_using": "Postman/11.77.2"
+}
